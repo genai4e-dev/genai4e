@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Trial license
+    url: https://genai4e.com/trial
+    about: Register to get a free 30-day trial license.
+  - name: Book a pilot
+    url: https://genai4e.com/pilot
+    about: A longer trial on your own infrastructure, with our help.
+  - name: Security report
+    url: mailto:security@genai4e.com
+    about: Please report security problems privately.

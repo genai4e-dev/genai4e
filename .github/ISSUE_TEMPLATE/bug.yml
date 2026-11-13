@@ -1,0 +1,26 @@
+name: Something doesn't work
+description: An example, the quickstart or the docs don't do what they say.
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which example or page?
+      placeholder: examples/02-mcp-server
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Genai4E version
+      description: Portal → Settings, or the GENAI4E_VERSION you ran.
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is Genai4E running?
+      options: [Laptop trial (Docker Compose), Kubernetes (Helm), Other]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Commands you ran and their output. Remove keys (gk_…) and license files first.
+    validations: { required: true }

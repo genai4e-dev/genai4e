@@ -1,0 +1,7 @@
+# Used only when Genai4E runs this server for you (Kubernetes installs with apps switched on).
+# Genai4E owns everything else: the image, where it runs, its address and who may call it.
+kind: mcp
+port: 8765
+path: /mcp
+size: S   # S | M | L
+env: {}
