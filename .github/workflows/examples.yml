@@ -19,6 +19,13 @@ jobs:
         run: |
           pip install -r requirements.txt pytest
           pytest -q
+      - name: RAG example tests
+        working-directory: examples/03-rag
+        run: |
+          pip install -r requirements.txt pytest
+          pytest -q
+      - name: Governance script compiles
+        run: python -m py_compile examples/04-governance/burst.py
       - name: Laptop compose file is valid
         working-directory: quickstart/laptop
         run: |
