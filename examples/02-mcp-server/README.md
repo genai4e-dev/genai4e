@@ -1,6 +1,6 @@
 # Example 2: an MCP server in the company catalog
 
-Build a small MCP server, add it to Genai4E's **MCP Catalog**, decide which of its tools a project
+Build a small MCP server, add it to Genai4E's tool catalog (**Tools**), decide which of its tools a project
 may use, and call it from Claude Code or your own code. Genai4E sits in front of the server: it
 checks who is calling, hides tools the project may not use, records every call, and keeps the
 server's own credentials away from callers.
@@ -36,7 +36,7 @@ Genai4E build and run it from Git (path B, Kubernetes installs with apps switche
 python server.py          # http://localhost:8765/mcp
 ```
 
-**2. Register it** (as an admin): open **MCP Catalog → Register a server**.
+**2. Register it** (as an admin): open **Tools → Register a server**.
 
 | Field | Value |
 |---|---|
@@ -59,7 +59,7 @@ later changes a tool's description or inputs, that tool goes back to **Needs rev
 **5. Try it in the Portal.** On the same tab, **Playground** lets you call a tool as yourself, with
 no key.
 
-**6. Call it from code.** Make a key on the project page (**New key**), then:
+**6. Call it from code.** Make a key: **Profile menu (bottom left) → API keys & Git → Create key**, choose **Support bot**, and copy the key: it's shown only once. Then:
 
 ```bash
 export GENAI4E_KEY=gk_...

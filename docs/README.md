@@ -2,7 +2,7 @@
 
 | Page | What it covers |
 |---|---|
-| [Concepts](concepts.md) | Workspace, projects and their kinds, keys that belong to people, models and smart models, the MCP catalog |
+| [Concepts](concepts.md) | Workspace, projects and their kinds, keys that belong to people, models and smart models, the tool catalog |
 | [Architecture](architecture.md) | What runs where, what happens on an AI request and a tool call, apps on Kubernetes |
 | Install | [Laptop trial](../quickstart/laptop/), [Kubernetes with Helm](../quickstart/kubernetes/) |
 | [Licensing](licensing.md) | Trial, pilot and paid licenses, renewing, what happens when one runs out |

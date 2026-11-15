@@ -6,7 +6,7 @@ Every MCP server a project has picked is reachable at:
 https://<your-host>/mcp/<project>/<server>
 ```
 
-`<server>` is the server's **Address in projects**, shown in the MCP Catalog. Authenticate with a
+`<server>` is the server's **Address in projects**, shown in **Tools** (the tool catalog). Authenticate with a
 Genai4E key: `Authorization: Bearer gk_…`. Any MCP client that speaks Streamable HTTP works,
 including Claude Code, the MCP SDKs and FastMCP.
 

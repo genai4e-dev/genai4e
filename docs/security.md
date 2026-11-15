@@ -1,6 +1,6 @@
 # Security
 
-How Genai4E protects your data, in short. For a detailed review, [book a call](https://genai4e.com/pilot).
+How Genai4E protects your data, in short. For a detailed review, [book a call](https://genai4e.com/#demo).
 
 ## Your data stays with you
 

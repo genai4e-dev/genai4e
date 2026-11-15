@@ -34,8 +34,9 @@ code), **viewer** (sees numbers only).
 
 A key (`gk_…`) belongs to a person, not to a project. What it can do is worked out on every
 request from that person's **current** roles: remove someone from a project and their key stops
-working there at once. A key can be narrowed to one project and given an expiry date. Find yours
-under **My keys**.
+working there at once. A key can be narrowed to one project and given an expiry date. Only its
+owner sees it or can revoke it, admins included. Make and manage yours under **Profile menu → API
+keys & Git**.
 
 Apps that Genai4E runs get their own service identity and key, so nobody's personal key ends up
 inside an app.
@@ -50,9 +51,9 @@ A **smart model** is a name that routes to real models:
 - **Back-up models:** try A, and if A's provider is down, B. Only on outages, never on a refusal.
 - **Split traffic:** send 70% to one model and 30% to another, for example to compare them.
 
-## MCP catalog and tools
+## The tool catalog
 
-The **MCP Catalog** lists tool servers the company trusts. Admins register a server and approve its
+The tool catalog (**Tools** in the Portal) lists MCP servers the company trusts. Admins register a server and approve its
 tools. Each project then picks the servers and tools it uses. If a server changes a tool, that
 tool needs approving again. Calls go through Genai4E, which checks, records and limits them, and
 adds the server's own credential so callers never see it.
