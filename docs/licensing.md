@@ -4,21 +4,23 @@ Genai4E's images and Helm chart are public. Using them needs a **license file** 
 
 ## Getting one
 
-| License | Length | How |
-|---|---|---|
-| Trial | 30 days | register at [genai4e.com/trial](https://genai4e.com/trial) |
-| Pilot | 60 to 90 days, on your infrastructure with our help | [book a pilot](https://genai4e.com/pilot) |
-| Paid | 12 months | talk to us |
+| License | Length | For | How |
+|---|---|---|---|
+| Free | 12 months | up to 10 people and 5 projects | fill in the form at [genai4e.com/trial](https://genai4e.com/trial) with your work email; we email the file, usually within one working day |
+| Pilot | 60 to 90 days | more people, on your infrastructure with our help | [book a call](https://genai4e.com/#demo) |
+| Paid | 12 months | your whole company | [talk to us](https://genai4e.com/#demo) |
 
 ## Installing and renewing
 
 | Install | Install or renew |
 |---|---|
+| Any install | An admin signs in and opens **Profile menu → License → Install license** (paste the file or choose it). |
+| Kubernetes (Helm) | `--set-file license=./license.lic` on `helm install`, and on `helm upgrade --reuse-values` to renew. |
 | Laptop trial | Put it next to `compose.yaml` as `license.lic`. Renew with `cat new.lic > license.lic`. |
-| Kubernetes (Helm) | `--set-file license=./license.lic` on install, and on `helm upgrade --reuse-values` to renew. |
 
-A new license applies within about a minute, with no restart. **Settings** in the Portal shows who
-it's for and when it expires. A replacement that doesn't check out never replaces a working one.
+A new license applies within about a minute, with no restart. **Profile menu → License** shows who
+it's for, the plan, when it expires, and each limit with today's usage. A replacement that doesn't
+check out never replaces a working one.
 
 ## Checked offline
 
@@ -30,9 +32,9 @@ comment lines) makes it invalid.
 
 | When | What happens |
 |---|---|
-| The last 7 days (trial), 14 (pilot) or 30 (paid) | A yellow banner in the Portal |
-| 14 days after it expires (grace) | A yellow banner with the cut-off date |
-| After the grace period, or with no license | **Read-only:** people can sign in and see everything, but nothing can be created or changed |
+| The last 30 days (free and paid), 14 (pilot) | A banner in the Portal |
+| 14 days after it expires (grace) | A banner with the cut-off date; everything still works |
+| After the grace period, or with no license | **Genai4E can't be used:** the Portal, AI requests (`/v1`) and tool calls (`/mcp`) are refused. Only signing in and the License page work, so an admin can install a new license |
 
-**AI requests and tool calls keep working in every case.** A late renewal never takes your teams'
-apps down.
+Renew before the grace period ends: once it's over, your teams' AI requests and tools stop until
+a new license is installed (no restart needed when it is).

@@ -10,14 +10,14 @@ offline demo AI model. You don't need an OpenAI, Anthropic or Gemini key to star
 
 - Docker Desktop (Windows, macOS) or Docker Engine 24+ with Compose v2 (Linux).
 - About 4 GB of free memory and 5 GB of disk.
-- A trial license: register at **[genai4e.com/trial](https://genai4e.com/trial)** and we email
-  you `license.lic`.
+- A license: fill in the form at **[genai4e.com/trial](https://genai4e.com/trial)** and we email
+  you `license.lic` (free for 12 months, up to 10 people and 5 projects).
 
 ## Start it
 
 ```bash
 cd quickstart/laptop
-cp ~/Downloads/license.lic .     # your trial license, next to compose.yaml
+cp ~/Downloads/license.lic .     # your license, next to compose.yaml
 docker compose up -d
 ```
 
@@ -33,22 +33,23 @@ Then open **http://localhost:8080**. Use `localhost`, not `127.0.0.1`.
 
 ## Take the 10-minute tour
 
-1. **Overview:** this month's spend, requests, projects and people.
+1. **Home:** this month's spend, requests, projects and people.
 2. **Usage & Cost:** spend by project, model, team and person. *Finance AI* is close to its
    budget, and its alert has fired.
 3. **Projects → Support bot → Activity:** open a request to see each step with its time, tokens
    and cost. Look for one that says *"Answered by Demo Smart after Demo Flaky failed"*: that's a
    back-up model taking over during an outage.
-4. **AI Providers:** the demo connection and its prices. A real OpenAI, Anthropic or Gemini key is
-   added the same way.
+4. **Profile menu (bottom left) → AI Providers:** the demo connection and its prices. A real
+   OpenAI, Anthropic or Gemini key is added the same way.
 5. **Make your own request:** follow [example 1, the chatbot](../../examples/01-chatbot/).
-6. **Compliance** (on *Finance AI*), and **Audit log → Verify**.
-7. **MCP Catalog:** shared tool servers. [Example 2](../../examples/02-mcp-server/) adds your own.
+6. **Compliance** (on *Finance AI*), and **Profile menu → Audit & Evidence → Verify**.
+7. **Tools:** shared tool servers. [Example 2](../../examples/02-mcp-server/) adds your own;
+   **Playground** lets you try any of them by hand.
 8. Sign out and sign in as **Priya** to see what a developer sees.
 
 ## Use a real AI model (optional)
 
-As the admin, open **AI Providers** and add a key for OpenAI, Anthropic or Gemini, or any
+As the admin, open **Profile menu → AI Providers** and add a key for OpenAI, Anthropic or Gemini, or any
 OpenAI-compatible server. For a model running on this machine, such as Ollama, use the address
 `http://host.docker.internal:11434/v1`.
 
@@ -63,13 +64,13 @@ OpenAI-compatible server. For a model running on this machine, such as Ollama, u
 
 ## Your license
 
-- The trial license is valid for 30 days. The Portal shows a banner in the last week.
-- **Renew or extend** by replacing the file's contents: `cat new.lic > license.lic`. Genai4E
-  reads it again within a minute, so nothing needs a restart.
-- Without a valid license, Genai4E is **read-only**: you can sign in and look around, and AI
-  requests keep working, but nothing can be created or changed. The sample data can't be filled
-  in either, so start with the license in place.
-- Want a longer trial or a pilot on your own infrastructure? [Book a pilot](https://genai4e.com/pilot).
+- The free license is valid for 12 months. The Portal shows a banner in the last 30 days, and
+  **Profile menu → License** shows its dates and limits.
+- **Renew or extend** by replacing the file's contents (`cat new.lic > license.lic`) or under
+  **Profile menu → License**. Genai4E reads it again within a minute, so nothing needs a restart.
+- Without a valid license, Genai4E **can't be used**: only signing in and the License page work.
+  The sample data can't be filled in either, so start with the license in place.
+- Want more people, or a pilot on your own infrastructure? [Book a call](https://genai4e.com/#demo).
 
 ## Settings
 

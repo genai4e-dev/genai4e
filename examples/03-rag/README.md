@@ -33,8 +33,8 @@ until the first deployment says **Running** (a few minutes the first time).
 
 Pick one way:
 
-**A. Commit them** (best for a small, stable set). On the project page, **Git access → Create a Git
-token**, then:
+**A. Commit them** (best for a small, stable set). Get a Git token under **Profile menu → API keys &
+Git → Git access → Create token** (it's yours, like your keys), then:
 
 ```bash
 git clone <the Clone command from the project page> company-docs && cd company-docs
@@ -68,7 +68,7 @@ with numbered sources.
 cd examples/03-rag
 pip install -r requirements.txt
 export GENAI4E_URL=https://ai.example.com
-export GENAI4E_KEY=gk_...                                       # My keys, or a project page
+export GENAI4E_KEY=gk_...                                       # Profile menu -> API keys & Git
 export GENAI4E_SEARCH_URL=$GENAI4E_URL/apps/company-docs/mcp    # from the Knowledge page
 export GENAI4E_PROJECT=support-bot                              # a project with a chat model
 export GENAI4E_MODEL=gpt-4o-mini

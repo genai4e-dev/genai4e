@@ -9,7 +9,8 @@ report.
 
 - The laptop trial running and signed in as the admin (`admin@example.com` / `demo-password-2026`).
   On your own install, use any project and model.
-- A key for **Support bot** (project page → **New key**), and Python 3.10 or later:
+- A key for **Support bot** (**Profile menu → API keys & Git → Create key**, project *Support bot*),
+  and Python 3.10 or later:
 
 ```bash
 cd examples/04-governance
@@ -85,7 +86,7 @@ Keys, passwords and prompt text never appear in the audit log.
 
 Installs from the Helm chart include single sign-on: people sign in with your company account, and
 groups in your identity provider become roles in Genai4E. Password sign-in can be limited to
-admins as a break-glass account. See **Settings** in the Portal once you're on Kubernetes.
+admins as a break-glass account. See **Profile menu → Settings** in the Portal once you're on Kubernetes.
 
 ## What you've seen
 
@@ -93,6 +94,6 @@ admins as a break-glass account. See **Settings** in the Portal once you're on K
 |---|---|---|
 | Rate and token limits | project settings | platform teams |
 | Budgets, alerts, hard stops | project settings, Usage & Cost | finance |
-| Back-up models | AI Providers → smart models | platform teams |
-| Tamper-evident audit log | Audit & Evidence | security |
-| Compliance report, AI inventory, access review | Audit & Evidence, project Compliance | compliance, auditors |
+| Back-up models | Profile menu → AI Providers → smart models | platform teams |
+| Tamper-evident audit log | Profile menu → Audit & Evidence | security |
+| Compliance report, AI inventory, access review | Profile menu → Audit & Evidence, project Compliance | compliance, auditors |
