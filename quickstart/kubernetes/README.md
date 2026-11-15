@@ -11,13 +11,15 @@ servers, RAG, agents), and a vector database. Start empty, connect your own AI p
   `<ip-with-dashes>.sslip.io` (for example `203-0-113-7.sslip.io`).
 - About 3 GB of memory for everything, or about 0.7 GB without SSO and apps.
 - A network plugin that enforces NetworkPolicy (Calico, Cilium or your cloud's), if you run apps.
+- For apps (MCP servers, RAG, agents) on a real hostname: a certificate your nodes trust. The
+  easiest is [cert-manager](https://cert-manager.io) with Let's Encrypt; see [Certificates](#certificates).
 - Helm 3.14 or later.
 - A license: get a free one at **[genai4e.com/trial](https://genai4e.com/trial)**.
 
 ## Install
 
 ```bash
-helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.9.1 \
+helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.9.2 \
   -n genai4e --create-namespace \
   --set hostname=ai.example.com \
   --set adminEmail=you@example.com \
@@ -37,6 +39,32 @@ The notes printed after the install show the next three steps:
 
 Starting small? Add `--set sso.enabled=false --set apps.enabled=false` for the AI access portal
 only, then `helm upgrade --reuse-values --set apps.enabled=true` when you want apps.
+
+## Certificates
+
+The default (`tls.mode=internal`) makes the platform's own certificate. Browsers trust it after you
+import its CA once, and everything works, **except app projects on a real hostname**: the
+cluster's nodes pull the apps' images from `https://<hostname>` and don't trust that CA. For apps,
+let cert-manager get a trusted certificate:
+
+```bash
+# once per cluster (cert-manager 1.15 or later, with Gateway API support)
+helm install cert-manager oci://quay.io/jetstack/charts/cert-manager -n cert-manager --create-namespace   --set crds.enabled=true --set config.gatewayAPI.enabled=true
+
+# then add to the Genai4E install
+  --set tls.mode=cert-manager --set tls.certManager.email=it@example.com      # Let's Encrypt
+# or, with your company's CA as a cert-manager ClusterIssuer:
+  --set tls.mode=cert-manager --set tls.certManager.issuerRef.name=corp-ca
+```
+
+Let's Encrypt needs the hostname to resolve publicly to the edge and port 80 to be reachable. Or
+bring your own certificate: `--set-file tls.cert=./fullchain.pem --set-file tls.key=./privkey.pem`.
+
+### Docker Desktop or one machine
+
+With `--set hostname=localhost` (Docker Desktop's Kubernetes), Git and its image registry run on
+`http://localhost:30500`, which needs no certificate: apps work out of the box. On a one-machine
+k3s with a real hostname, add `--set apps.localRegistry=true` for the same.
 
 ## First steps
 
