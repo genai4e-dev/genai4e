@@ -28,6 +28,13 @@ helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.9.2 \
 
 `--version` pins the release; without it Helm takes the newest one.
 
+Or from the chart repository:
+
+```bash
+helm repo add genai4e https://charts.genai4e.com && helm repo update
+helm install genai4e genai4e/genai4e --version 0.9.2 -n genai4e --create-namespace   --set hostname=ai.example.com --set adminEmail=you@example.com --set-file license=./license.lic
+```
+
 The notes printed after the install show the next three steps:
 
 1. **Point DNS** for your hostname at the `genai4e-edge` Service's address.
