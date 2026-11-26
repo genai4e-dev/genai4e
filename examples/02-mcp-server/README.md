@@ -59,7 +59,7 @@ later changes a tool's description or inputs, that tool goes back to **Needs rev
 **5. Try it in the Portal.** On the same tab, **Playground** lets you call a tool as yourself, with
 no key.
 
-**6. Call it from code.** Make a key: **Profile menu (bottom left) → API keys & Git → Create key**, choose **Support bot**, and copy the key: it's shown only once. Then:
+**6. Call it from code.** Make a key: **Profile menu (bottom left) → Developer → Create key**, choose **Support bot**, and copy the key: it's shown only once. Then:
 
 ```bash
 export GENAI4E_KEY=gk_...

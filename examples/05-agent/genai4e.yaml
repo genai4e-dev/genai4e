@@ -1,0 +1,7 @@
+# How Genai4E runs this agent on Kubernetes.
+# Genai4E owns the rootless image build, Kubernetes manifests, ingress, and private DB.
+kind: agent
+port: 8080
+path: /mcp
+size: S   # S | M | L
+env: {}

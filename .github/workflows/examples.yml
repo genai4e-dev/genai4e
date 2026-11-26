@@ -26,6 +26,15 @@ jobs:
           pytest -q
       - name: Governance script compiles
         run: python -m py_compile examples/04-governance/burst.py
+      - name: Agent example tests
+        working-directory: examples/05-agent
+        run: |
+          pip install -r requirements.txt pytest
+          pytest -q
+      - name: Workspace tools script and JSON valid
+        run: |
+          python -m py_compile examples/06-workspace-tools/call_governed_tool.py
+          python -c "import json; json.load(open('examples/06-workspace-tools/guardrails-example.json', encoding='utf-8'))"
       - name: Laptop compose file is valid
         working-directory: quickstart/laptop
         run: |

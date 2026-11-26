@@ -1,0 +1,43 @@
+{
+  "examples": {
+    "google_workspace_gmail_send_message": {
+      "require_approval": true,
+      "param_constraints": {
+        "to": {
+          "allowed_domains": ["northwind.com", "partners.northwind.com"]
+        },
+        "subject": {
+          "max_length": 140
+        },
+        "body": {
+          "max_length": 4000
+        }
+      }
+    },
+    "slack_post_message": {
+      "require_approval": true,
+      "param_constraints": {
+        "channel": {
+          "allowed_values": ["#ops-alerts", "#eng-triage", "#release-notes"]
+        },
+        "text": {
+          "max_length": 2000
+        }
+      }
+    },
+    "atlassian_jira_create_issue": {
+      "require_approval": false,
+      "param_constraints": {
+        "project_key": {
+          "allowed_values": ["OPS", "ENG", "SEC"]
+        },
+        "issue_key_ref": {
+          "pattern": "^(OPS|ENG|SEC)-[0-9]{1,6}$"
+        },
+        "summary": {
+          "max_length": 200
+        }
+      }
+    }
+  }
+}

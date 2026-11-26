@@ -9,7 +9,7 @@ report.
 
 - The laptop trial running and signed in as the admin (`admin@example.com` / `demo-password-2026`).
   On your own install, use any project and model.
-- A key for **Support bot** (**Profile menu → API keys & Git → Create key**, project *Support bot*),
+- A key for **Support bot** (**Profile menu → Developer → Create key**, project *Support bot*),
   and Python 3.10 or later:
 
 ```bash

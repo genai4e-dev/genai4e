@@ -1,81 +1,155 @@
 # Genai4E
 
-**Roll out AI across your company in days, inside your own network.**
-Genai4E is a self-hosted platform that gives every team governed access to AI models, and runs
-their MCP tools, knowledge search (RAG) and agents as apps. Every request is authenticated,
-limited, traced and costed under its project. Nothing phones home.
+**The self-hosted enterprise AI platform.** Give every team governed access to AI models, enterprise tool connectors, knowledge bases (RAG), and autonomous agents — running entirely inside your own network with zero telemetry and a tamper-evident audit trail.
 
-This repository has everything you need to try it: a quickstart, small examples you can run in a
-few minutes, and the docs. The platform itself is closed source; the examples here are Apache-2.0,
-so copy them freely.
+[![License: Apache-2.0 (Docs & Examples)](https://img.shields.io/badge/Docs%20%26%20Examples-Apache%202.0-blue.svg)](LICENSE)
+[![Helm Chart: OCI](https://img.shields.io/badge/Helm%20Chart-oci%3A%2F%2Fghcr.io%2Fgenai4e--dev%2Fcharts%2Fgenai4e-0f1689.svg)](quickstart/kubernetes/)
+[![Signed with Cosign](https://img.shields.io/badge/Supply%20Chain-Cosign%20Signed-2ea44f.svg)](quickstart/kubernetes/#verify-what-you-install)
+[![Zero Telemetry](https://img.shields.io/badge/Privacy-Zero%20Telemetry-informational.svg)](docs/security.md)
 
-<!-- TODO before launch: 30-second GIF of the Portal (Overview → a project's Activity → a trace) -->
-<!-- ![Genai4E in 30 seconds](docs/img/tour.gif) -->
+> [!NOTE]
+> **What lives in this public repository:** Apache-2.0 setup guides, multi-environment deployment recipes, runnable sample templates, and the public coding-agent skill. Platform container images and the Helm chart are published as signed artifacts from `ghcr.io/genai4e-dev` and run offline with a [license file](docs/licensing.md) (including a **12-month free license** for up to 10 people and 5 projects).
 
-[Website](https://genai4e.com) · [Get a free license](https://genai4e.com/trial) · [Book a pilot](https://genai4e.com/#demo) · [Docs](docs/README.md)
+---
 
-## Try it in 3 commands
+## Why Genai4E
 
-1. **Get a free license.** Fill in the form at **[genai4e.com/trial](https://genai4e.com/trial)** with your
-   work email. We email you a license file (`license.lic`): the whole product for 12 months, for up
-   to 10 people and 5 projects.
-2. **Start Genai4E on your laptop** (Docker, about 4 GB of free memory):
+- **One OpenAI-compatible AI endpoint per project** — connect OpenAI, Anthropic, Gemini, Azure/Bedrock/vLLM/Ollama, or smart models (automatic outage fallback and traffic splits) with per-project rate limits, daily token caps, and monthly budgets with hard stops.
+- **Enterprise Tool Connectors & MCP Gateway** — connect Google Workspace, Atlassian (Jira & Confluence), Microsoft 365, Slack, GitHub, Notion, Linear, or internal MCP servers behind one governed `/mcp` proxy with **per-user OAuth 2.0 + PKCE**, **argument guardrails** (`allowed_domains`, `allowed_values`, regex, max length), and **human-in-the-loop (HITL) approvals**.
+- **Built-in App Platform (Kubernetes)** — teams create **MCP tool servers**, **Knowledge bases (RAG)** with private `pgvector` databases, and **Autonomous agents** from Git templates. No Dockerfiles or Kubernetes YAML: CI builds rootless images automatically and deploys into isolated, non-root, read-only namespaces.
+- **Build by chatting from your coding agent** — connect Claude Code, Cursor, Windsurf, VS Code, or Antigravity to the **Genai4E Platform MCP server (`/mcp/_platform`)** using a short-lived (`≤ 24 h`) personal key. Every action stays bound to your live permissions and is audited with `via = agent`.
+- **Audit-ready from day one** — single sign-on (OIDC + PKCE), HMAC-sealed append-only audit log, compliance reports, AI inventory, and quarterly access reviews. Zero phone-home.
 
+```mermaid
+flowchart LR
+  User["Developers & Coding Agents<br/>(Claude Code · Cursor · SDKs)"]
+  Admin["Platform Admins & Auditors<br/>(Portal · Compliance · Approvals)"]
+  subgraph Cluster["Your Network / Kubernetes Cluster (Zero Telemetry)"]
+    Edge["HTTPS Edge<br/>(Traefik / Caddy)"]
+    CP["Genai4E Control Plane<br/>/v1 AI · /mcp Tools · /mcp/_platform"]
+    PG[("Postgres<br/>Usage · Audit Chain")]
+    ML[("Trace Store<br/>MLflow")]
+    Apps["Isolated App Namespaces<br/>MCP Servers · RAG (pgvector) · Agents"]
+    Conn["Self-Hosted Connectors<br/>Google Workspace · M365 · Slack"]
+  end
+  LLM["AI Providers<br/>(OpenAI · Anthropic · Gemini · Local)"]
+  SaaS["Hosted MCP Servers<br/>(Atlassian · GitHub · Notion · Linear)"]
+
+  User --> Edge
+  Admin --> Edge
+  Edge --> CP
+  CP --> PG
+  CP --> ML
+  CP --> Apps
+  CP --> Conn
+  CP --> LLM
+  CP --> SaaS
+```
+
+---
+
+## Choose Your Setup Path
+
+Pick the path that matches your machine or target environment. Every guide includes OS-specific commands (**macOS**, **Windows PowerShell / WSL2**, **Linux**) and exact adjustments when changing machines.
+
+| Environment | Best for | Apps (MCP / RAG / Agents) & SSO | Start time | Guide |
+|---|---|---|---|---|
+| **Laptop Trial (Docker Compose)** | Exploring the Portal, budgets, traces, smart models & catalog with zero provider keys (includes offline demo model + sample "Acme" company) | Core AI + MCP Gateway | ~2 min | [quickstart/laptop/](quickstart/laptop/) |
+| **Local Kubernetes (Docker Desktop / k3s / kind)** | Full platform on one machine: Git, CI, MCP servers, RAG, Agents, Platform MCP & self-hosted connectors | Full platform | ~5 min | [quickstart/kubernetes/#local-single-machine](quickstart/kubernetes/#local-single-machine-installs) |
+| **Cloud Kubernetes (AWS EKS / Azure AKS / Google GKE)** | Team pilot or enterprise production with real DNS, TLS (`cert-manager` / BYO cert), SSO, and cloud load balancers | Full platform + HA storage | ~10 min | [quickstart/kubernetes/#cloud-and-enterprise-clusters](quickstart/kubernetes/#cloud-and-enterprise-clusters) |
+| **Air-Gapped / Private Registry** | Regulated environments with zero internet egress and mirrored OCI images | Full platform (offline license) | ~15 min | [docs/migration-and-operations.md](docs/migration-and-operations.md#air-gapped-and-private-registry-installs) |
+
+### Quickstart in 3 Steps (Laptop Trial)
+
+1. Request a **free 12-month license** at [genai4e.com/trial](https://genai4e.com/trial) and save it as `quickstart/laptop/license.lic`.
+2. Start the stack:
    ```bash
-   git clone https://github.com/genai4e-dev/genai4e && cd genai4e/quickstart/laptop
-   cp ~/Downloads/license.lic .          # the file from step 1
-   docker compose up -d                  # then open http://localhost:8080
+   git clone https://github.com/genai4e-dev/genai4e.git
+   cd genai4e/quickstart/laptop
+   # copy your license.lic into this folder, then:
+   docker compose up -d
    ```
+3. Open **http://localhost:8080** and sign in with `admin@example.com` / `demo-password-2026`.
 
-3. **Sign in** as `admin@example.com` / `demo-password-2026`. The laptop trial comes filled with
-   a sample company, Acme, and an offline demo AI model, so you don't need an OpenAI or Anthropic
-   key to start.
+> [!TIP]
+> **Switching machines or moving from Laptop Trial to Kubernetes?** See [Migration, Machine Changes & Operations](docs/migration-and-operations.md) for KEK backups, database migration, OS certificate trust, and port-conflict fixes.
 
-Running Kubernetes? Install with Helm instead: [quickstart/kubernetes](quickstart/kubernetes/README.md).
+---
 
-## Examples
+## Connect Your Coding Agent in 60 Seconds
 
-Each example is one folder with a README, the code, and the commands to run it.
+You can create projects, pick approved tools, validate `genai4e.yaml`, watch deployments, read container logs, and test live tools directly from **Claude Code**, **Cursor**, **Windsurf**, or **Antigravity**:
 
-| # | Example | What you'll see | Runs on |
+1. In Genai4E, open **Profile (bottom-left) → Developer → Connect your coding agent**.
+2. Click **Create key** → choose **Coding agent assistant** (valid up to 24 hours) and copy the key.
+3. Add the Platform MCP server:
+   ```bash
+   claude mcp add --transport http genai4e \
+     https://<your-host>/mcp/_platform \
+     --header "Authorization: Bearer gk_..."
+   ```
+4. *(Optional)* Install the public [`genai4e-builder` agent skill](skills/genai4e-builder/SKILL.md) so your coding agent runs pre-flight checks automatically before every push.
+
+Read the full step-by-step guide (all clients, CA trust, and all 15 tools): **[docs/coding-agents.md](docs/coding-agents.md)**.
+
+---
+
+## Templates & Sample Examples
+
+Genai4E supports **four project kinds**, each with its own governed workflow and runnable examples in this repository:
+
+| Project kind | What you build | Sample in this repo | Complete guide |
 |---|---|---|---|
-| 1 | [Chatbot](examples/01-chatbot/) | A streaming chatbot in 40 lines of Python using the standard OpenAI SDK. Every message shows up in Activity with its cost. | laptop, Kubernetes |
-| 2 | [MCP server](examples/02-mcp-server/) | Build a tool server, add it to the company catalog, approve its tools, and call it from Claude Code or any MCP client through Genai4E. | laptop, Kubernetes |
-| 3 | [RAG over your documents](examples/03-rag/) | Search your own PDFs as a shared `search` tool, with a private vector database per project. | Kubernetes |
-| 4 | [Governance in 10 minutes](examples/04-governance/) | Budgets with a hard stop, back-up models, the tamper-evident audit log, and a compliance report. | laptop, Kubernetes |
+| **AI Access (`access`)** | OpenAI-compatible API endpoint for apps, SDKs, smart models, budgets, traces & feedback | [01-chatbot](examples/01-chatbot/) · [04-governance](examples/04-governance/) | [docs/templates.md#1-ai-access](docs/templates.md#1-ai-access-access) |
+| **MCP Server (`mcp`)** | Custom Python FastMCP tool servers (local or Git-deployed) published to the company catalog | [02-mcp-server](examples/02-mcp-server/) | [docs/templates.md#2-mcp-tool-server](docs/templates.md#2-mcp-tool-server-mcp) |
+| **Knowledge Search (`rag`)** | Private `pgvector` document search over PDF/Word/Markdown exposed as a standard `search` tool | [03-rag](examples/03-rag/) | [docs/templates.md#3-knowledge-search-rag](docs/templates.md#3-knowledge-search-rag) |
+| **Autonomous Agent (`agent`)** | `agent.yaml`-driven reasoning assistant with tool calling, per-user memory, run ceilings & trace view | [05-agent](examples/05-agent/) | [docs/templates.md#4-autonomous-agent](docs/templates.md#4-autonomous-agent-agent) |
+| **Workspace Tool Connectors** | Google Workspace, Atlassian, M365, Slack & GitHub with per-user OAuth, guardrails & HITL approvals | [06-workspace-tools](examples/06-workspace-tools/) | [docs/tool-connectors.md](docs/tool-connectors.md) |
 
-## What Genai4E gives you
+---
 
-- **One AI endpoint per project.** OpenAI-compatible, so existing code and SDKs work unchanged.
-  Connect OpenAI, Anthropic, Gemini, Azure OpenAI, or your own models (Ollama, vLLM).
-- **Cost control.** Spend by project, team, model and person. Monthly budgets, alerts and hard stops.
-- **Smart models.** Back-up models that take over during an outage, and traffic split between models.
-- **A tool catalog for MCP.** Register MCP servers once, decide which tools each project may use,
-  and every tool call is checked and recorded.
-- **Apps on your cluster.** Teams push code to Git, and Genai4E builds and runs their MCP servers,
-  RAG search and agents, each in its own space.
-- **Evidence for auditors.** A tamper-evident audit log, an AI inventory, access reviews and a
-  per-project compliance report.
-- **Yours to run.** Single sign-on, Helm chart, air-gapped installs, signed images, no telemetry.
+## Documentation Map
 
-## Repository layout
+| Guide | What you'll learn |
+|---|---|
+| [Documentation Index](docs/README.md) | Complete reading paths for platform admins, developers, and security/compliance teams |
+| [Core Concepts](docs/concepts.md) | Projects, personal keys, smart models, tool approval flow, audit chain, and roles |
+| [Templates & Features Handbook](docs/templates.md) | Deep dive into all 4 project kinds, `genai4e.yaml`, `agent.yaml`, pre-flight rules, and feature integration |
+| [Coding Agents & Platform MCP](docs/coding-agents.md) | Connecting Claude Code, Cursor, Windsurf & Antigravity to `/mcp/_platform` + all 15 tools |
+| [Enterprise Tool Connectors](docs/tool-connectors.md) | Curated presets, self-hosted connectors, per-user OAuth 2.0, argument guardrails & HITL approvals |
+| [Architecture](docs/architecture.md) | Request flow for `/v1`, `/mcp`, `/mcp/_platform`, isolated app namespaces, and scaling |
+| [AI Endpoint Reference (`/v1`)](docs/api-ai.md) | Chat, embeddings, streaming, feedback, end-user hashing, headers, and error codes |
+| [Tool Endpoint Reference (`/mcp`)](docs/api-tools.md) | MCP gateway protocol, discovery, OAuth (`-32001`) and HITL approval (`-32002`) flows |
+| [Migration, Machine Changes & Operations](docs/migration-and-operations.md) | Moving machines, KEK backup/restore, OS CA trust, upgrades, air-gapped mirroring & troubleshooting |
+| [Licensing](docs/licensing.md) | Free, Pilot, and Enterprise licenses, offline verification, and renewal without restarts |
+| [Security](docs/security.md) | Encryption, RBAC, zero-telemetry guarantee, pod hardening, Cosign verification & disclosure |
 
+---
+
+## Repository Structure
+
+```text
+genai4e/
+├── quickstart/
+│   ├── laptop/              # One-command Docker Compose trial (offline demo model + Acme seed)
+│   └── kubernetes/          # Production & local Helm chart install guide (Desktop, k3s, EKS, AKS, GKE)
+├── docs/                    # Architecture, templates, coding agents, connectors, API & operations docs
+├── skills/
+│   └── genai4e-builder/     # Public Apache-2.0 coding-agent skill for /mcp/_platform
+└── examples/
+    ├── 01-chatbot/          # Streaming OpenAI SDK chatbot + smart model fallback
+    ├── 02-mcp-server/       # FastMCP tool server (run locally or deploy from Git)
+    ├── 03-rag/              # Knowledge base (RAG) + cited Q&A script
+    ├── 04-governance/       # Rate limits, monthly budget hard stop, audit seal & compliance report
+    ├── 05-agent/            # Sample Autonomous Agent (agent.yaml + ask contract + unit tests)
+    └── 06-workspace-tools/  # Workspace connectors, per-user OAuth, argument guardrails & HITL approvals
 ```
-quickstart/
-  laptop/        Docker Compose: the whole product on one machine, with sample data
-  kubernetes/    Helm: a real install on your cluster
-examples/        one folder per example, each with its own README
-docs/            concepts, architecture, API reference
-```
 
-## Get help
+---
 
-- Something in this repository doesn't work: [open an issue](https://github.com/genai4e-dev/genai4e/issues/new/choose).
-- Questions about a pilot, pricing or more people: [book a call](https://genai4e.com/#demo).
-- Security reports: see [SECURITY.md](SECURITY.md). Please don't open public issues for those.
+## Support, Security & License
 
-## License
-
-The examples and docs in this repository are licensed under [Apache-2.0](LICENSE). Genai4E itself
-is commercial software: its container images and Helm chart are public, and using them needs a
-license file ([free for small teams](https://genai4e.com/trial); see [docs/licensing.md](docs/licensing.md)).
+- **Questions or bugs:** [Open an issue](https://github.com/genai4e-dev/genai4e/issues)
+- **Security vulnerabilities:** Email `security@genai4e.com` — please do not open a public issue. See [SECURITY.md](SECURITY.md).
+- **Talk to us / Pilot & Enterprise:** [genai4e.com](https://genai4e.com/#demo)
+- **Repository license:** Examples, templates, skill, and documentation in this repository are licensed under [Apache-2.0](LICENSE). The Genai4E platform images and Helm chart are covered by their own license terms ([docs/licensing.md](docs/licensing.md)).

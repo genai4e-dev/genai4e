@@ -1,0 +1,26 @@
+# Primary configuration for this Genai4E agent.
+# Edit this file and push to `main` to roll out a new version safely.
+name: Operations Assistant
+
+instructions: |
+  You are the Operations Assistant for our company.
+  Answer questions concisely and accurately. Use approved tools when available,
+  cite the source of every fact, and say plainly if you do not have enough information.
+  If a tool requires human approval or a personal workspace sign-in, share the exact link
+  with the user instead of guessing.
+
+# Must be a chat model (or smart model) alias enabled on this project (Overview -> Models).
+model: demo-fast
+
+# Empty list = auto-discover every approved tool picked on this project's Tools tab.
+# Or list specific servers and tools explicitly:
+#   tools:
+#     - server: company-docs
+#       tools: [search, get_document]
+tools: []
+
+# Agent-side step limit (Genai4E also enforces project Settings -> Agent runs ceilings).
+max_steps: 10
+
+# Keep per-caller memory notes in this project's private database.
+memory: true

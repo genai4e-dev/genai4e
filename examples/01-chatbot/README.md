@@ -18,7 +18,7 @@ What you'll see in Genai4E afterwards:
 
 1. Sign in to the Portal (laptop trial: http://localhost:8080, `admin@example.com` /
    `demo-password-2026`).
-2. Open **Profile menu (bottom left) → API keys & Git → Create key**, choose **Support bot**, and copy the key: it's shown only once.
+2. Open **Profile menu (bottom left) → Developer → Create key**, choose **Support bot**, and copy the key: it's shown only once.
    On your own install, use any project you're an owner or developer of, and a model it may use.
 
 ## 2. Run it
@@ -71,7 +71,7 @@ the project page lists them. Embeddings work the same way, at `/embeddings`.
 
 | Error | What it means |
 |---|---|
-| `401` | The key is wrong, expired or revoked. Make a new one under **Profile menu → API keys & Git**. |
+| `401` | The key is wrong, expired or revoked. Make a new one under **Profile menu → Developer**. |
 | `403` `model_not_allowed` | The project may not use that model. The project page lists the ones it may use. |
 | `429` | You've hit one of the project's limits: requests or tokens per minute, the daily token allowance, or (code `budget_exceeded`) the monthly budget with its hard stop on. The message says which, and the `Retry-After` header says when it resets. |
 | `SSL: CERTIFICATE_VERIFY_FAILED` (Kubernetes) | Your install uses its own certificate. Download its CA as the install notes show, then `export SSL_CERT_FILE=genai4e-ca.crt`. |
