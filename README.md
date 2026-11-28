@@ -12,13 +12,13 @@ so copy them freely.
 <!-- TODO before launch: 30-second GIF of the Portal (Overview → a project's Activity → a trace) -->
 <!-- ![Genai4E in 30 seconds](docs/img/tour.gif) -->
 
-[Website](https://genai4e.com) · [Get a free license](https://genai4e.com/trial) · [Book a pilot](https://genai4e.com/#demo) · [Docs](docs/README.md)
+[Website](https://genai4e.com) · [Start a free trial](https://genai4e.com/trial) · [Book a pilot](https://genai4e.com/#demo) · [Docs](docs/README.md)
 
 ## Try it in 3 commands
 
-1. **Get a free license.** Fill in the form at **[genai4e.com/trial](https://genai4e.com/trial)** with your
-   work email. We email you a license file (`license.lic`): the whole product for 12 months, for up
-   to 10 people and 5 projects.
+1. **Start a free trial.** Sign in with GitHub at **[genai4e.com/trial](https://genai4e.com/trial)** and
+   click **Send my license file**. We email you a license file (`license.lic`) straight away: the whole
+   product for 30 days, for up to 5 people.
 2. **Start Genai4E on your laptop** (Docker, about 4 GB of free memory):
 
    ```bash
@@ -78,4 +78,4 @@ docs/            concepts, architecture, API reference
 
 The examples and docs in this repository are licensed under [Apache-2.0](LICENSE). Genai4E itself
 is commercial software: its container images and Helm chart are public, and using them needs a
-license file ([free for small teams](https://genai4e.com/trial); see [docs/licensing.md](docs/licensing.md)).
+license file ([30-day free trial](https://genai4e.com/trial); see [docs/licensing.md](docs/licensing.md)).

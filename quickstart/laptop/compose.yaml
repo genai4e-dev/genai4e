@@ -1,7 +1,7 @@
 # Genai4E laptop trial: the whole product on one machine, filled with a sample company ("Acme")
 # and an offline demo AI model, so no provider key is needed.
 #
-#   1. Put your trial license next to this file as license.lic  (get a free one at https://genai4e.com/trial)
+#   1. Put your trial license next to this file as license.lic  (start a free trial at https://genai4e.com/trial)
 #   2. docker compose up -d       then open http://localhost:8080 (sign-in details in README.md)
 #   3. docker compose down -v     removes everything, including the data
 #

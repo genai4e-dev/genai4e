@@ -10,8 +10,8 @@ offline demo AI model. You don't need an OpenAI, Anthropic or Gemini key to star
 
 - Docker Desktop (Windows, macOS) or Docker Engine 24+ with Compose v2 (Linux).
 - About 4 GB of free memory and 5 GB of disk.
-- A license: fill in the form at **[genai4e.com/trial](https://genai4e.com/trial)** and we email
-  you `license.lic` (free for 12 months, up to 10 people and 5 projects).
+- A license: sign in at **[genai4e.com/trial](https://genai4e.com/trial)** and click **Send my license
+  file**; we email you `license.lic` (a free 30-day trial for up to 5 people).
 
 ## Start it
 
@@ -64,7 +64,7 @@ OpenAI-compatible server. For a model running on this machine, such as Ollama, u
 
 ## Your license
 
-- The free license is valid for 12 months. The Portal shows a banner in the last 30 days, and
+- The trial license is valid for 30 days. The Portal shows a banner in the last 7 days, and
   **Profile menu → License** shows its dates and limits.
 - **Renew or extend** by replacing the file's contents (`cat new.lic > license.lic`) or under
   **Profile menu → License**. Genai4E reads it again within a minute, so nothing needs a restart.
