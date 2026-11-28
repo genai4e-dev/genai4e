@@ -14,7 +14,7 @@ servers, RAG, agents), and a vector database. Start empty, connect your own AI p
 - For apps (MCP servers, RAG, agents) on a real hostname: a certificate your nodes trust. The
   easiest is [cert-manager](https://cert-manager.io) with Let's Encrypt; see [Certificates](#certificates).
 - Helm 3.14 or later.
-- A license: get a free one at **[genai4e.com/trial](https://genai4e.com/trial)**.
+- A license: start a free 30-day trial at **[genai4e.com/trial](https://genai4e.com/trial)**.
 
 ## Install
 

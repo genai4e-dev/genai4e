@@ -6,7 +6,7 @@ Genai4E's images and Helm chart are public. Using them needs a **license file** 
 
 | License | Length | For | How |
 |---|---|---|---|
-| Free | 12 months | up to 10 people and 5 projects | fill in the form at [genai4e.com/trial](https://genai4e.com/trial) with your work email; we email the file, usually within one working day |
+| Trial | 30 days | up to 5 people | sign in with GitHub at [genai4e.com/trial](https://genai4e.com/trial) and click **Send my license file**; it arrives by email straight away. Need more time? [Ask us](https://genai4e.com/#demo) |
 | Pilot | 60 to 90 days | more people, on your infrastructure with our help | [book a call](https://genai4e.com/#demo) |
 | Paid | 12 months | your whole company | [talk to us](https://genai4e.com/#demo) |
 
