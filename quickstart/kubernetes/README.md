@@ -19,7 +19,7 @@ servers, RAG, agents), and a vector database. Start empty, connect your own AI p
 ## Install
 
 ```bash
-helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.9.2 \
+helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.10.1 \
   -n genai4e --create-namespace \
   --set hostname=ai.example.com \
   --set adminEmail=you@example.com \
