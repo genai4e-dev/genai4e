@@ -82,6 +82,7 @@ where your license file is, and the sign-in details.
 | Symptom | Fix |
 |---|---|
 | `bind source path does not exist: .../license.lic` | Put your license next to `compose.yaml` as `license.lic`, or set `GENAI4E_LICENSE_FILE` in `.env`. |
+| "Ask your workspace admin to install a license", or the License page says the license "was not issued by a key this Genai4E release trusts" | Your Genai4E version is older than your license. Pull the version in `compose.yaml` (`docker compose pull && docker compose up -d`); if you set `GENAI4E_VERSION` in `.env`, remove it. Sign in as the admin to see the License page. |
 | A red banner says the license is missing or invalid | The file isn't the one we emailed, or it was edited. Copy it again; only the long line at the end matters. |
 | `docker compose logs seed` ends with an error about the license | Fix the license (above), then start over: `docker compose down -v && docker compose up -d`. |
 | Port 8080 is already in use | Set `DEMO_PORT=8081` in `.env` and open http://localhost:8081. |
