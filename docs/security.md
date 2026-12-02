@@ -21,6 +21,9 @@ How Genai4E protects your data, in short. For a detailed review, [book a call](h
 
 - Single sign-on with OIDC (code flow with PKCE, signed tokens checked for issuer, audience, expiry
   and nonce). Groups map to roles. Password sign-in can be limited to admins as a break-glass account.
+- Sign-in settings are changed only by admins in the Portal: every change is tested with a real sign-in
+  before it goes live, audited, and the client secret is stored encrypted (never shown again).
+  `genai4e-admin sso off` turns company sign-in off from a shell.
 - What a key can do is worked out on every request from its owner's current roles, so removing
   someone takes effect at once.
 

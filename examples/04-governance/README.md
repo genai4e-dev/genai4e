@@ -82,11 +82,20 @@ Keys, passwords and prompt text never appear in the audit log.
   data categories. It's the list most AI regulations ask you to keep.
 - **Access review:** who can do what in each project, to sign off each quarter.
 
-## 6. Single sign-on (Kubernetes installs)
+## 6. Single sign-on
 
-Installs from the Helm chart include single sign-on: people sign in with your company account, and
-groups in your identity provider become roles in Genai4E. Password sign-in can be limited to
-admins as a break-glass account. See **Profile menu → Settings** in the Portal once you're on Kubernetes.
+People sign in with their company account, and groups in your identity provider become roles in
+Genai4E. Set it up in **Profile menu → Integrations → Sign-in**, on any install:
+
+- **Your own provider:** Okta, Microsoft Entra ID, Google Workspace, Keycloak or any OpenID Connect
+  provider. Save the settings, test them by signing in once, then turn them on. Nothing goes live
+  untested, and the client secret is stored encrypted and never shown again.
+- **Ours (Kubernetes installs):** **Use our sign-in service** starts the bundled Keycloak. Add your
+  people in its console, test, turn on. It only runs while it's in use.
+
+Admins can always sign in with their password, so nobody gets locked out, and
+`genai4e-admin sso off` turns company sign-in off from a shell. Password sign-in for everyone else
+can be limited in **Profile menu → Settings**.
 
 ## What you've seen
 
