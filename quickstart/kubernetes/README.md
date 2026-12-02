@@ -43,6 +43,10 @@ Integrations** and turns on our Git server (for MCP, RAG and agent apps) or comp
 sign-in service or your own provider (Okta, Entra ID, Google, any OpenID Connect). Each part runs
 only while it's on.
 
+Using GitHub? The same page connects your GitHub organisation through a GitHub App and checks that
+the app is installed with the permissions it needs. Creating app projects on GitHub is coming next;
+until then they use our Git server.
+
 ## Certificates
 
 The default (`tls.mode=internal`) makes the platform's own certificate. Browsers trust it after you
