@@ -38,9 +38,10 @@ The notes printed after the install show the next three steps:
    a restore.
 
 Starting small? Add `--set sso.enabled=false --set apps.enabled=false` for the AI access portal
-only, then `helm upgrade --reuse-values --set apps.enabled=true` when you want apps. Single sign-on
-needs no upgrade: an admin turns it on later in **Profile menu → Integrations**, with our sign-in
-service or your own provider (Okta, Entra ID, Google, any OpenID Connect).
+only (about 0.7 GB). Both can be turned on later without an upgrade: an admin opens **Profile menu →
+Integrations** and turns on our Git server (for MCP, RAG and agent apps) or company sign-in, with our
+sign-in service or your own provider (Okta, Entra ID, Google, any OpenID Connect). Each part runs
+only while it's on.
 
 ## Certificates
 
@@ -94,7 +95,7 @@ k3s with a real hostname, add `--set apps.localRegistry=true` for the same.
 | `license` | | Your license file, with `--set-file` |
 | `tls.mode` | `internal` | `internal` makes its own certificate; `files` uses yours (`--set-file tls.cert=… --set-file tls.key=…`) or a cert-manager Secret |
 | `sso.enabled` | `true` | Company sign-in with the bundled Keycloak, on at first start. Afterwards it's managed in the Portal (Integrations), which starts and stops Keycloak |
-| `apps.enabled` | `true` | Git server, CI runner and vector database for MCP, RAG and agent apps |
+| `apps.enabled` | `true` | Git server, CI runner and vector database for MCP, RAG and agent apps, on at first start. Afterwards turned on and off in the Portal (Integrations) |
 | `edge.serviceType` | `LoadBalancer` | Or `NodePort` |
 | `images.registry` | `ghcr.io/genai4e-dev` | Point at your mirror for air-gapped installs |
 
