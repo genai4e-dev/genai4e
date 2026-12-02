@@ -13,7 +13,7 @@ the AI providers you connect and the MCP servers you register.
 | **Postgres** | Projects, people, keys (hashed), prices, usage records, the audit log |
 | **Trace store** | Step-by-step detail of each request (MLflow, used only as storage) |
 | **Single sign-on** | Your own OpenID Connect provider (any install), or the bundled Keycloak (Kubernetes, started by the Portal while it's in use); set up in the Portal |
-| **Git server and CI runner** | Where teams push their MCP servers, knowledge bases and agents (Kubernetes; turned on and off in the Portal, runs only while on) |
+| **Git server and CI runner** | Where teams push their MCP servers, knowledge bases and agents (Kubernetes; turned on and off in the Portal, runs only while on). Your GitHub organisation can be connected and checked in the Portal; app projects on GitHub are coming |
 | **Vector database** | Postgres with pgvector, one private database per knowledge or agent project |
 | **App namespaces** | One Kubernetes namespace per kind of app (MCP, RAG, agent), with its own quota and network rules |
 
