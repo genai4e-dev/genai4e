@@ -12,10 +12,10 @@ the AI providers you connect and the MCP servers you register.
 | **Control plane** | The API, the AI endpoint (`/v1`), the tool endpoint (`/mcp`), limits, usage and audit |
 | **Postgres** | Projects, people, keys (hashed), prices, usage records, the audit log |
 | **Trace store** | Step-by-step detail of each request (MLflow, used only as storage) |
-| **Single sign-on** | Bundled Keycloak, or your own OIDC provider (Kubernetes) |
+| **Single sign-on** | Your own OpenID Connect provider (any install), or the bundled Keycloak (Kubernetes, started by the Portal while it's in use); set up in the Portal |
 | **Git server and CI runner** | Where teams push their MCP servers, knowledge bases and agents (Kubernetes, apps on) |
 | **Vector database** | Postgres with pgvector, one private database per knowledge or agent project |
-| **App namespaces** | One Kubernetes namespace per app project, with its own quota and network rules |
+| **App namespaces** | One Kubernetes namespace per kind of app (MCP, RAG, agent), with its own quota and network rules |
 
 ## What happens on an AI request
 
