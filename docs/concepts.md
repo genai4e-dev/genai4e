@@ -30,6 +30,12 @@ people and records. A project has a **kind**:
 Project roles: **owner** (settings, people, budget), **developer** (calls models and tools, pushes
 code), **viewer** (sees numbers only).
 
+An app project's code lives in Genai4E's own Git server, or in your GitHub organisation when an
+admin has connected one (**Profile menu → Integrations**). On GitHub, every push or merge to `main`
+builds in GitHub Actions, on a runner Genai4E starts inside your cluster for that one job, and the
+app is deployed in your cluster as usual. People link their GitHub account under **Profile menu →
+API keys & Git** to be added to the project's GitHub teams.
+
 ## Keys belong to people
 
 A key (`gk_…`) belongs to a person, not to a project. What it can do is worked out on every
