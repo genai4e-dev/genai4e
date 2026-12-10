@@ -15,10 +15,10 @@ x-hardening: &hardening
   cap_drop: ["ALL"]
 
 x-images:
-  control-plane: &control-plane-image ${GENAI4E_REGISTRY:-ghcr.io/genai4e-dev}/control-plane:${GENAI4E_VERSION:-0.10.1}
-  portal: &portal-image ${GENAI4E_REGISTRY:-ghcr.io/genai4e-dev}/portal:${GENAI4E_VERSION:-0.10.1}
-  mlflow: &mlflow-image ${GENAI4E_REGISTRY:-ghcr.io/genai4e-dev}/mlflow:${GENAI4E_VERSION:-0.10.1}
-  demo: &demo-image ${GENAI4E_REGISTRY:-ghcr.io/genai4e-dev}/demo:${GENAI4E_VERSION:-0.10.1}
+  control-plane: &control-plane-image ${GENAI4E_REGISTRY:-ghcr.io/genai4e-dev}/control-plane:${GENAI4E_VERSION:-0.11.0}
+  portal: &portal-image ${GENAI4E_REGISTRY:-ghcr.io/genai4e-dev}/portal:${GENAI4E_VERSION:-0.11.0}
+  mlflow: &mlflow-image ${GENAI4E_REGISTRY:-ghcr.io/genai4e-dev}/mlflow:${GENAI4E_VERSION:-0.11.0}
+  demo: &demo-image ${GENAI4E_REGISTRY:-ghcr.io/genai4e-dev}/demo:${GENAI4E_VERSION:-0.11.0}
 
 # Your trial license. Renew it by replacing the file's contents (cat new.lic > license.lic):
 # Genai4E picks it up within a minute, no restart needed.
