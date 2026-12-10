@@ -19,7 +19,7 @@ servers, RAG, agents), and a vector database. Start empty, connect your own AI p
 ## Install
 
 ```bash
-helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.10.1 \
+helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.11.0 \
   -n genai4e --create-namespace \
   --set hostname=ai.example.com \
   --set adminEmail=you@example.com \
@@ -43,9 +43,10 @@ Integrations** and turns on our Git server (for MCP, RAG and agent apps) or comp
 sign-in service or your own provider (Okta, Entra ID, Google, any OpenID Connect). Each part runs
 only while it's on.
 
-Using GitHub? The same page connects your GitHub organisation through a GitHub App and checks that
-the app is installed with the permissions it needs. Creating app projects on GitHub is coming next;
-until then they use our Git server.
+Using GitHub? The same page connects your GitHub organisation through a GitHub App. New app
+projects can then keep their code there: builds show in the repository's Actions tab and run on
+runners Genai4E starts inside your cluster, one per job. People link their GitHub account under
+**Profile menu → API keys & Git** to join the project's GitHub teams.
 
 ## Certificates
 
@@ -114,6 +115,16 @@ cosign verify ghcr.io/genai4e-dev/control-plane:<version> \
   --certificate-identity-regexp '^https://github.com/genai4e-dev/genai4e-platform/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
+
+## Upgrade
+
+```bash
+helm upgrade genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.11.0 -n genai4e --reuse-values
+```
+
+The upgrade reruns the setup Jobs, which only create what's missing and never replace a secret.
+Sign-in and the Git server stay as an admin set them in the Portal. Database changes apply when the
+platform starts.
 
 ## Uninstall
 
