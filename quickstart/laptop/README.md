@@ -59,7 +59,7 @@ OpenAI-compatible server. For a model running on this machine, such as Ollama, u
 |---|---|
 | Pause (keeps the data) | `docker compose stop` |
 | Resume | `docker compose start` |
-| Start over with fresh sample data | `docker compose down -v && docker compose up -d` |
+| Start over with fresh sample data | `docker compose down -v`, then `docker compose up -d` |
 | Remove everything | `docker compose down -v` |
 
 ## Your license
@@ -82,9 +82,9 @@ where your license file is, and the sign-in details.
 | Symptom | Fix |
 |---|---|
 | `bind source path does not exist: .../license.lic` | Put your license next to `compose.yaml` as `license.lic`, or set `GENAI4E_LICENSE_FILE` in `.env`. |
-| "Ask your workspace admin to install a license", or the License page says the license "was not issued by a key this Genai4E release trusts" | Your Genai4E version is older than your license. Pull the version in `compose.yaml` (`docker compose pull && docker compose up -d`); if you set `GENAI4E_VERSION` in `.env`, remove it. Sign in as the admin to see the License page. |
+| "Ask your workspace admin to install a license", or the License page says the license "was not issued by a key this Genai4E release trusts" | Your Genai4E version is older than your license. Pull the version in `compose.yaml` (`docker compose pull`, then `docker compose up -d`); if you set `GENAI4E_VERSION` in `.env`, remove it. Sign in as the admin to see the License page. |
 | A red banner says the license is missing or invalid | The file isn't the one we emailed, or it was edited. Copy it again; only the long line at the end matters. |
-| `docker compose logs seed` ends with an error about the license | Fix the license (above), then start over: `docker compose down -v && docker compose up -d`. |
+| `docker compose logs seed` ends with an error about the license | Fix the license (above), then start over: `docker compose down -v`, then `docker compose up -d`. |
 | Port 8080 is already in use | Set `DEMO_PORT=8081` in `.env` and open http://localhost:8081. |
 | Sign-in says "Cross-origin request rejected" | Open `http://localhost:<port>`, not `127.0.0.1`. |
 | Empty dashboards | The sample data is still loading: `docker compose logs -f seed`. |

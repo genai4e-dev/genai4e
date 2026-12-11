@@ -20,7 +20,8 @@ The server, `office-helper`, has three tools:
 
 ```bash
 cd examples/02-mcp-server
-python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
+python -m venv .venv
+. .venv/bin/activate                                # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt pytest
 pytest -q                                           # 4 passed
 ```
@@ -62,8 +63,8 @@ no key.
 **6. Call it from code.** Make a key: **Profile menu (bottom left) → API keys & Git → Create key**, choose **Support bot**, and copy the key: it's shown only once. Then:
 
 ```bash
-export GENAI4E_KEY=gk_...
-export GENAI4E_SERVER=office-helper        # the Address in projects from step 2
+export GENAI4E_KEY=gk_...                  # Windows PowerShell: $env:GENAI4E_KEY="gk_..."
+export GENAI4E_SERVER=office-helper        # the Address in projects from step 2; PowerShell: $env:GENAI4E_SERVER="office-helper"
 python client.py
 ```
 
@@ -78,6 +79,12 @@ agent or app** with the exact command. It looks like this:
 claude mcp add --transport http office-helper \
   http://localhost:8080/mcp/support-bot/office-helper \
   --header "Authorization: Bearer $GENAI4E_KEY"
+```
+
+On Windows PowerShell, as one line:
+
+```powershell
+claude mcp add --transport http office-helper http://localhost:8080/mcp/support-bot/office-helper --header "Authorization: Bearer $env:GENAI4E_KEY"
 ```
 
 Then ask Claude Code *"What are the office hours in London?"*.

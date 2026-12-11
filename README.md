@@ -22,7 +22,8 @@ so copy them freely.
 2. **Start Genai4E on your laptop** (Docker, about 4 GB of free memory):
 
    ```bash
-   git clone https://github.com/genai4e-dev/genai4e && cd genai4e/quickstart/laptop
+   git clone https://github.com/genai4e-dev/genai4e
+   cd genai4e/quickstart/laptop
    cp ~/Downloads/license.lic .          # the file from step 1
    docker compose up -d                  # then open http://localhost:8080
    ```
@@ -31,7 +32,7 @@ so copy them freely.
    a sample company, Acme, and an offline demo AI model, so you don't need an OpenAI or Anthropic
    key to start.
 
-Running Kubernetes? Install with Helm instead: [quickstart/kubernetes](quickstart/kubernetes/README.md).
+Want the full install with apps? Install with Helm: guides for [Windows](quickstart/kubernetes/windows.md), [macOS](quickstart/kubernetes/macos.md), [Linux](quickstart/kubernetes/linux.md) and [the cloud](quickstart/kubernetes/cloud.md).
 
 ## Examples
 
