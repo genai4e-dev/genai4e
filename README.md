@@ -32,7 +32,7 @@ so copy them freely.
    a sample company, Acme, and an offline demo AI model, so you don't need an OpenAI or Anthropic
    key to start.
 
-Running Kubernetes? Install with Helm instead: [quickstart/kubernetes](quickstart/kubernetes/README.md).
+Want the full install with apps? Install with Helm: guides for [Windows](quickstart/kubernetes/windows.md), [macOS](quickstart/kubernetes/macos.md), [Linux](quickstart/kubernetes/linux.md) and [the cloud](quickstart/kubernetes/cloud.md).
 
 ## Examples
 

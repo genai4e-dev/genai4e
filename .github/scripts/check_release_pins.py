@@ -15,6 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 REPO = "genai4e-dev/charts/genai4e"
 PINS = {
     "quickstart/kubernetes/README.md": r"charts/genai4e --version (\d+\.\d+\.\d+)",
+    "quickstart/kubernetes/windows.md": r"charts/genai4e --version (\d+\.\d+\.\d+)",
+    "quickstart/kubernetes/macos.md": r"charts/genai4e --version (\d+\.\d+\.\d+)",
+    "quickstart/kubernetes/linux.md": r"charts/genai4e --version (\d+\.\d+\.\d+)",
+    "quickstart/kubernetes/cloud.md": r"charts/genai4e --version (\d+\.\d+\.\d+)",
     "quickstart/laptop/compose.yaml": r"GENAI4E_VERSION:-(\d+\.\d+\.\d+)",
     "quickstart/laptop/.env.example": r"GENAI4E_VERSION=(\d+\.\d+\.\d+)",
 }
