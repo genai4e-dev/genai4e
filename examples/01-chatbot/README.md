@@ -25,7 +25,8 @@ What you'll see in Genai4E afterwards:
 
 ```bash
 cd examples/01-chatbot
-python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
+python -m venv .venv
+. .venv/bin/activate                                # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 export GENAI4E_KEY=gk_...                           # Windows PowerShell: $env:GENAI4E_KEY="gk_..."
 python chat.py
@@ -50,6 +51,12 @@ step with its time, tokens and cost, and who asked.
 curl http://localhost:8080/v1/projects/support-bot/chat/completions \
   -H "Authorization: Bearer $GENAI4E_KEY" -H "Content-Type: application/json" \
   -d '{"model":"demo-fast","messages":[{"role":"user","content":"Hello from curl"}]}'
+```
+
+On Windows PowerShell, as one line:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:8080/v1/projects/support-bot/chat/completions -Headers @{ Authorization = "Bearer $env:GENAI4E_KEY" } -ContentType "application/json" -Body '{"model":"demo-fast","messages":[{"role":"user","content":"Hello from PowerShell"}]}'
 ```
 
 ## Use it from your own tools

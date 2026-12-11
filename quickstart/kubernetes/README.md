@@ -26,6 +26,12 @@ helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.11.0 \
   --set-file license=./license.lic
 ```
 
+On Windows PowerShell or Command Prompt, the `\` line breaks don't work: run it as one line.
+
+```powershell
+helm install genai4e oci://ghcr.io/genai4e-dev/charts/genai4e --version 0.11.0 -n genai4e --create-namespace --set hostname=ai.example.com --set adminEmail=you@example.com --set-file license=./license.lic
+```
+
 `--version` pins the release; without it Helm takes the newest one.
 
 The notes printed after the install show the next three steps:
@@ -114,6 +120,12 @@ Every image and the chart are signed by Genai4E's release workflow:
 cosign verify ghcr.io/genai4e-dev/control-plane:<version> \
   --certificate-identity-regexp '^https://github.com/genai4e-dev/genai4e-platform/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+Windows PowerShell, as one line:
+
+```powershell
+cosign verify ghcr.io/genai4e-dev/control-plane:<version> --certificate-identity-regexp '^https://github.com/genai4e-dev/genai4e-platform/' --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
 ## Upgrade

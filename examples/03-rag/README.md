@@ -37,9 +37,12 @@ Pick one way:
 Git → Git access → Create token** (it's yours, like your keys), then:
 
 ```bash
-git clone <the Clone command from the project page> company-docs && cd company-docs
+git clone <the Clone command from the project page> company-docs
+cd company-docs
 cp /path/to/genai4e/examples/03-rag/sample-docs/*.md corpus/     # or your own PDFs, .docx, .md
-git add corpus && git commit -m "Add policies" && git push
+git add corpus
+git commit -m "Add policies"
+git push
 ```
 
 Every deployment indexes `corpus/`: new and changed files are added, deleted files are forgotten.
@@ -72,6 +75,17 @@ export GENAI4E_KEY=gk_...                                       # Profile menu -
 export GENAI4E_SEARCH_URL=$GENAI4E_URL/apps/company-docs/mcp    # from the Knowledge page
 export GENAI4E_PROJECT=support-bot                              # a project with a chat model
 export GENAI4E_MODEL=gpt-4o-mini
+python ask_docs.py "How many days of leave carry over, and when do they lapse?"
+```
+
+On Windows PowerShell, set the same variables with `$env:`:
+
+```powershell
+$env:GENAI4E_URL="https://ai.example.com"
+$env:GENAI4E_KEY="gk_..."
+$env:GENAI4E_SEARCH_URL="$env:GENAI4E_URL/apps/company-docs/mcp"
+$env:GENAI4E_PROJECT="support-bot"
+$env:GENAI4E_MODEL="gpt-4o-mini"
 python ask_docs.py "How many days of leave carry over, and when do they lapse?"
 ```
 

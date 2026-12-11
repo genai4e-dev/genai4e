@@ -22,7 +22,8 @@ so copy them freely.
 2. **Start Genai4E on your laptop** (Docker, about 4 GB of free memory):
 
    ```bash
-   git clone https://github.com/genai4e-dev/genai4e && cd genai4e/quickstart/laptop
+   git clone https://github.com/genai4e-dev/genai4e
+   cd genai4e/quickstart/laptop
    cp ~/Downloads/license.lic .          # the file from step 1
    docker compose up -d                  # then open http://localhost:8080
    ```

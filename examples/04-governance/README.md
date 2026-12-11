@@ -14,7 +14,7 @@ report.
 
 ```bash
 cd examples/04-governance
-export GENAI4E_KEY=gk_...
+export GENAI4E_KEY=gk_...  # Windows PowerShell: $env:GENAI4E_KEY="gk_..."
 python burst.py 3          # 3 requests, all should say "200 ok"
 ```
 
