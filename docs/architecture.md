@@ -15,6 +15,7 @@ the AI providers you connect and the MCP servers you register.
 | **Single sign-on** | Your own OpenID Connect provider (any install), or the bundled Keycloak (Kubernetes, started by the Portal while it's in use); set up in the Portal |
 | **Git server and CI runner** | Where teams push their MCP servers, knowledge bases and agents (Kubernetes; turned on and off in the Portal, runs only while on). Or your own GitHub organisation, connected in the Portal through a GitHub App: new app projects then keep their code there, builds show in the repository's Actions tab and run on just-in-time runners inside your cluster, images stay in Genai4E's registry, and project roles reach GitHub teams for people who link their GitHub account |
 | **Vector database** | Postgres with pgvector, one private database per knowledge or agent project |
+| **Agent image** | Runs every agent built in the Portal, one pod per agent, with the instructions its team published |
 | **App namespaces** | One Kubernetes namespace per kind of app (MCP, RAG, agent), with its own quota and network rules |
 
 ## What happens on an AI request

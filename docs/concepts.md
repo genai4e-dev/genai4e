@@ -25,7 +25,7 @@ people and records. A project has a **kind**:
 | **AI access** | An OpenAI-compatible endpoint for the team's own apps and tools | any install |
 | **MCP server** | The team's tool server, built from Git and run by Genai4E | Kubernetes, apps on |
 | **Knowledge search (RAG)** | The team's documents in a private vector database, shared as a `search` tool | Kubernetes, apps on |
-| **Agent** | The team's agent, run by Genai4E and shared as an `ask` tool, with per-run limits | Kubernetes, apps on |
+| **Agent** | The team's agent, built in the Portal without code or from the team's own Git repository; run by Genai4E and shared as an `ask` tool, with per-run limits | Kubernetes, apps on |
 
 Project roles: **owner** (settings, people, budget), **developer** (calls models and tools, pushes
 code), **viewer** (sees numbers only).
